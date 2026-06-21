@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بازارچه | فروشگاه آنلاین</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+
+<!-- Utility bar -->
+<div class="util-bar">
+  <div class="wrap">
+    <span>ارسال به سراسر کشور | تحویل اکسپرس در تهران</span>
+    <div class="right-links">
+      <a href="#">راهنمای خرید</a>
+      <a href="#">پیگیری سفارش</a>
+      <a href="#">فروشندگان</a>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="main">
+  <div class="wrap header-inner">
+    <a href="#" class="logo">
+      <span class="mark">ب</span>
+      <span>بازارچه
+        <span class="sub">فروشگاه اینترنتی</span>
+      </span>
+    </a>
+
+    <form class="search-form" onsubmit="return false;">
+      <input type="text" placeholder="جستجوی کالا، برند یا دسته‌بندی…" aria-label="جستجو">
+      <button type="submit" aria-label="جستجو">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+    </form>
+
+    <div class="header-actions">
+      <a href="#" class="action">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 21s-7.5-4.6-10-9.3C.5 7.8 2.7 4 6.5 4c2 0 3.6 1.1 5.5 3.2C13.9 5.1 15.5 4 17.5 4 21.3 4 23.5 7.8 22 11.7 19.5 16.4 12 21 12 21z"/></svg>
+        علاقه‌مندی
+      </a>
+      <a href="login.html" class="action">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        ورود
+      </a>
+      <a href="cart.html" class="action" id="cart-action">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="9" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/><path d="M2 3h2l2.6 12.6a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L21 7H6"/></svg>
+        سبد خرید
+        <span class="cart-badge" id="cart-count">3</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- Categories -->
+<nav class="cats">
+  <div class="wrap">
+    <a href="#" class="active">همه دسته‌ها</a>
+    <a href="#">موبایل و تبلت</a>
+    <a href="#">لپ‌تاپ و کامپیوتر</a>
+    <a href="#">لوازم خانگی</a>
+    <a href="#">پوشاک</a>
+    <a href="#">زیبایی و سلامت</a>
+    <a href="#">کتاب و لوازم تحریر</a>
+    <a href="#">ورزش و سفر</a>
+    <a href="#">کودک و اسباب‌بازی</a>
+    <a href="#">سوپرمارکت</a>
+  </div>
+</nav>
+
+<!-- Bazaar ribbon signature -->
+<div class="bazaar-ribbon" aria-label="پیشنهادهای ویژه بازارچه">
+  <div class="ribbon-track" id="ribbon-track"></div>
+</div>
+
+<main class="wrap">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-main">
+        <span class="eyebrow">جمعه بازار بازارچه</span>
+        <h1>تا ۴۰٪ تخفیف روی منتخب کالای دیجیتال</h1>
+        <p>از موبایل تا لوازم خانه هوشمند؛ همین امروز با ارسال رایگان برای خریدهای بالای ۵۰۰ هزار تومان.</p>
+        <a href="#picks" class="cta">مشاهده پیشنهادها</a>
+      </div>
+      <div class="hero-side">
+        <div class="hero-card">
+          <div>
+            <h3>اقساط بدون پیش‌پرداخت</h3>
+            <p>خرید با چک یا کارت اعتباری، تا ۱۲ ماهه</p>
+          </div>
+          <span class="arrow">بیشتر بدانید ←</span>
+        </div>
+        <div class="hero-card dark">
+          <div>
+            <h3>هفته لوازم خانگی</h3>
+            <p>تخفیف ویژه روی برندهای منتخب</p>
+          </div>
+          <span class="arrow">مشاهده کالاها ←</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured products -->
+  <section class="section" id="picks">
+    <div class="section-head">
+      <div class="titles">
+        <h2>پیشنهاد امروز بازارچه</h2>
+        <span>منتخب‌هایی که هر روز تازه می‌شوند</span>
+      </div>
+      <a href="#" class="see-all">مشاهده همه ←</a>
+    </div>
+    <div class="grid" id="product-grid"></div>
+  </section>
+
+  <!-- Promo strip -->
+  <div class="promo-strip">
+    <div class="promo-card c1">
+      <div class="deco"></div>
+      <h4>پوشاک تابستانه</h4>
+      <p>کالکشن جدید با ۲۰٪ تخفیف</p>
+    </div>
+    <div class="promo-card c2">
+      <div class="deco"></div>
+      <h4>لوازم آشپزخانه</h4>
+      <p>ارسال رایگان این هفته</p>
+    </div>
+    <div class="promo-card c3">
+      <div class="deco"></div>
+      <h4>فروش ویژه ساعت هوشمند</h4>
+      <p>تا پایان امروز</p>
+    </div>
+  </div>
+
+  <!-- More products -->
+  <section class="section">
+    <div class="section-head">
+      <div class="titles">
+        <h2>پرفروش‌ترین‌های هفته</h2>
+        <span>بر اساس آمار خرید کاربران بازارچه</span>
+      </div>
+      <a href="#" class="see-all">مشاهده همه ←</a>
+    </div>
+    <div class="grid" id="product-grid-2"></div>
+  </section>
+
+</main>
+
+<!-- Trust strip -->
+<div class="trust-strip">
+  <div class="wrap trust-grid">
+    <div class="trust-item">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="2" y="6" width="16" height="12" rx="2"/><path d="M18 10h2.5a1 1 0 0 1 .9.6L23 14v4h-3"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></div>
+      <div><h5>ارسال سریع</h5><p>به سراسر کشور</p></div>
+    </div>
+    <div class="trust-item">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div><h5>ضمانت اصالت کالا</h5><p>۷ روز ضمانت بازگشت</p></div>
+    </div>
+    <div class="trust-item">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></div>
+      <div><h5>پرداخت امن</h5><p>درگاه معتبر بانکی</p></div>
+    </div>
+    <div class="trust-item">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+      <div><h5>پشتیبانی ۲۴ساعته</h5><p>هر روز هفته</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="newsletter">
+    <div>
+      <h3>از تخفیف‌های ویژه باخبر شوید</h3>
+      <p>عضویت در خبرنامه بازارچه، بدون اسپم</p>
+    </div>
+    <form class="newsletter-form" onsubmit="return false;">
+      <input type="email" placeholder="ایمیل شما" aria-label="ایمیل">
+      <button type="submit">عضویت</button>
+    </form>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap footer-grid">
+    <div class="footer-col footer-brand">
+      <a href="#" class="logo"><span class="mark">ب</span> بازارچه</a>
+      <p>بازارچه، فروشگاه اینترنتی محصولات متنوع با ضمانت اصالت کالا و پشتیبانی همیشگی.</p>
+      <div class="social-row">
+        <a href="#" aria-label="اینستاگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+        <a href="#" aria-label="تلگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></a>
+        <a href="#" aria-label="توییتر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h6>دسته‌بندی‌ها</h6>
+      <ul>
+        <li><a href="#">موبایل و تبلت</a></li>
+        <li><a href="#">لپ‌تاپ و کامپیوتر</a></li>
+        <li><a href="#">لوازم خانگی</a></li>
+        <li><a href="#">پوشاک</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h6>خدمات مشتریان</h6>
+      <ul>
+        <li><a href="#">پیگیری سفارش</a></li>
+        <li><a href="#">راهنمای خرید</a></li>
+        <li><a href="#">شرایط بازگشت کالا</a></li>
+        <li><a href="#">سوالات متداول</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h6>درباره بازارچه</h6>
+      <ul>
+        <li><a href="#">درباره ما</a></li>
+        <li><a href="#">فرصت‌های شغلی</a></li>
+        <li><a href="#">قوانین و مقررات</a></li>
+        <li><a href="#">تماس با ما</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h6>فروش در بازارچه</h6>
+      <ul>
+        <li><a href="#">ثبت‌نام فروشندگان</a></li>
+        <li><a href="#">مرکز فروشندگان</a></li>
+        <li><a href="#">قوانین فروش</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© ۱۴۰۴ بازارچه — تمامی حقوق محفوظ است.</span>
+    <span>طراحی‌شده با ♥ برای خریداران ایرانی</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast"><span class="dot"></span><span id="toast-text">به سبد خرید اضافه شد</span></div>
+
+<script src="products.js"></script>
+<script>
+  function renderGrid(targetId, items){
+    const grid = document.getElementById(targetId);
+    grid.innerHTML = items.map((p) => `
+      <article class="product-card">
+        <a href="product.html?id=${p.id}" class="product-media" aria-label="${p.title}">
+          ${p.badge ? `<span class="badge-discount">${p.badge}-</span>` : ""}
+          ${p.isNew ? `<span class="badge-new">جدید</span>` : ""}
+          <img src="${p.img}" alt="${p.title}" loading="lazy">
+          <button class="fav-btn" aria-label="افزودن به علاقه‌مندی‌ها" onclick="event.preventDefault(); this.classList.toggle('active')">
+            <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.5 7.8 2.7 4 6.5 4c2 0 3.6 1.1 5.5 3.2C13.9 5.1 15.5 4 17.5 4 21.3 4 23.5 7.8 22 11.7 19.5 16.4 12 21 12 21z"/></svg>
+          </button>
+        </a>
+        <div class="product-info">
+          <span class="brand">${p.brand}</span>
+          <a href="product.html?id=${p.id}"><h3 class="title">${p.title}</h3></a>
+          <div class="stars"><span class="star-row">${starRow(p.rating)}</span> (${p.reviews.toLocaleString('fa-IR')})</div>
+          <div class="price-row">
+            ${p.old ? `<span class="price-old">${toman(p.old)} تومان</span>` : ""}
+            <span class="price-new">${toman(p.price)} <span class="toman">تومان</span></span>
+          </div>
+          <button class="add-btn" onclick="quickAdd(${p.id}, '${p.title.replace(/'/g,"")}')">افزودن به سبد خرید</button>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  renderGrid("product-grid", products.slice(0,5));
+  renderGrid("product-grid-2", [...products].reverse().slice(0,5));
+
+  // ---- bazaar ribbon ----
+  const deals = [
+    {t:"هدفون بلوتوث", pct:"۲۳٪"},
+    {t:"قهوه‌ساز رومیزی", pct:"۱۵٪"},
+    {t:"کفش رانینگ", pct:"۳۲٪"},
+    {t:"ساعت هوشمند", pct:"۱۷٪"},
+    {t:"کوله پشتی سفری", pct:"۱۲٪"},
+    {t:"لامپ هوشمند", pct:"۲۵٪"},
+    {t:"پیراهن نخی", pct:"۲۵٪"},
+    {t:"موبایل هوشمند", pct:"۱۰٪"},
+  ];
+  const track = document.getElementById('ribbon-track');
+  const doubled = [...deals, ...deals];
+  track.innerHTML = doubled.map(d => `
+    <div class="ribbon-item"><b>${d.t}</b><span class="pct">${d.pct}-</span></div>
+  `).join("");
+
+  // ---- quick add + toast ----
+  const toastEl = document.getElementById('toast');
+  const toastText = document.getElementById('toast-text');
+  let toastTimer;
+
+  function quickAdd(id, name){
+    addItemToCart(id, 1, null, null);
+    toastText.textContent = `«${name}» به سبد خرید اضافه شد`;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+  }
+</script>
+
+</body>
+</html>

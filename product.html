@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جزئیات محصول | بازارچه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  /* ---- product page specific styles ---- */
+  .breadcrumb{
+    font-size:12.5px; color:var(--ink-soft);
+    padding:16px 0;
+    display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+  }
+  .breadcrumb a:hover{color:var(--brick);}
+  .breadcrumb .sep{opacity:.5;}
+
+  .pdp{
+    display:grid;
+    grid-template-columns:480px 1fr;
+    gap:40px;
+    padding-bottom:48px;
+  }
+
+  /* gallery */
+  .gallery{position:sticky; top:90px; align-self:start;}
+  .gallery-main{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    aspect-ratio:1/1;
+    overflow:hidden;
+    margin-bottom:10px;
+  }
+  .gallery-main img{width:100%; height:100%; object-fit:cover;}
+  .gallery-thumbs{display:flex; gap:10px;}
+  .gallery-thumbs button{
+    width:74px; height:74px;
+    border-radius:9px;
+    overflow:hidden;
+    border:2px solid var(--line);
+    flex-shrink:0;
+    transition:border-color .2s;
+  }
+  .gallery-thumbs button.active{border-color:var(--brick);}
+  .gallery-thumbs img{width:100%; height:100%; object-fit:cover;}
+
+  /* info column */
+  .pdp-info .cat-tag{
+    font-size:12.5px; color:var(--brick); font-weight:700;
+  }
+  .pdp-info h1{
+    font-size:25px; font-weight:800; line-height:1.5;
+    margin:10px 0 12px;
+  }
+  .pdp-info .brand-line{
+    font-size:13.5px; color:var(--ink-soft); margin-bottom:14px;
+  }
+  .pdp-info .brand-line b{color:var(--ink); font-weight:700;}
+
+  .rating-row{
+    display:flex; align-items:center; gap:10px;
+    font-size:13.5px; color:var(--ink-soft);
+    padding-bottom:18px; margin-bottom:18px;
+    border-bottom:1px solid var(--line);
+  }
+  .rating-row .star-row{color:var(--gold); font-size:15px; letter-spacing:1px;}
+
+  .price-block{
+    background:var(--bg-alt);
+    border-radius:var(--radius);
+    padding:20px 22px;
+    margin-bottom:22px;
+  }
+  .price-block .old{font-size:13.5px; color:#a59f8d; text-decoration:line-through; margin-bottom:4px; display:block;}
+  .price-block .now{font-size:27px; font-weight:900; display:flex; align-items:baseline; gap:6px;}
+  .price-block .now .toman{font-size:13px; font-weight:500; color:var(--ink-soft);}
+  .price-block .save-badge{
+    display:inline-block; margin-top:8px;
+    background:var(--brick); color:#fff;
+    font-size:11.5px; font-weight:800;
+    padding:3px 9px; border-radius:6px;
+  }
+
+  .option-group{margin-bottom:20px;}
+  .option-group h4{font-size:13.5px; font-weight:700; margin-bottom:10px;}
+  .swatches{display:flex; gap:10px; flex-wrap:wrap;}
+  .swatch{
+    padding:9px 16px;
+    border:1.5px solid var(--line);
+    border-radius:8px;
+    font-size:13px; font-weight:600;
+    background:var(--card);
+    transition:.18s;
+  }
+  .swatch:hover{border-color:var(--brick);}
+  .swatch.selected{border-color:var(--brick); background:var(--brick); color:#fff;}
+
+  .qty-row{display:flex; align-items:center; gap:14px; margin-bottom:22px;}
+  .qty-stepper{
+    display:flex; align-items:center;
+    border:1.5px solid var(--line);
+    border-radius:9px;
+    overflow:hidden;
+  }
+  .qty-stepper button{
+    width:38px; height:42px;
+    font-size:18px; font-weight:700;
+    color:var(--ink);
+    transition:.15s;
+  }
+  .qty-stepper button:hover{background:var(--bg-alt);}
+  .qty-stepper span{
+    width:42px; text-align:center; font-weight:700; font-size:14.5px;
+  }
+  .stock-note{font-size:12.5px; color:var(--olive-dark); font-weight:600;}
+
+  .pdp-actions{display:flex; gap:10px; margin-bottom:26px;}
+  .btn-buy{
+    flex:1;
+    height:52px;
+    background:var(--brick);
+    color:#fff;
+    border-radius:10px;
+    font-weight:800; font-size:15px;
+    transition:.2s;
+  }
+  .btn-buy:hover{background:var(--brick-dark);}
+  .btn-fav-lg{
+    width:52px; height:52px;
+    border:1.5px solid var(--line);
+    border-radius:10px;
+    display:flex; align-items:center; justify-content:center;
+    transition:.2s;
+  }
+  .btn-fav-lg svg{width:21px; height:21px; stroke:var(--ink); fill:none; transition:.2s;}
+  .btn-fav-lg.active svg{fill:var(--brick); stroke:var(--brick);}
+  .btn-fav-lg:hover{border-color:var(--brick);}
+
+  .perks{
+    display:flex; flex-direction:column; gap:12px;
+    border-top:1px solid var(--line);
+    padding-top:20px;
+  }
+  .perk{display:flex; align-items:center; gap:10px; font-size:13px; color:var(--ink-soft);}
+  .perk svg{width:18px; height:18px; stroke:var(--olive-dark); flex-shrink:0;}
+
+  /* description + reviews */
+  .pdp-detail{
+    max-width:760px;
+    padding:8px 0 50px;
+  }
+  .tabs{
+    display:flex; gap:6px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:24px;
+  }
+  .tab-btn{
+    padding:13px 4px;
+    font-size:14.5px; font-weight:700;
+    color:var(--ink-soft);
+    border-bottom:2px solid transparent;
+    margin-left:26px;
+    transition:.2s;
+  }
+  .tab-btn.active{color:var(--ink); border-color:var(--brick);}
+  .tab-panel{display:none; font-size:14.5px; line-height:2;}
+  .tab-panel.active{display:block;}
+  .tab-panel p{color:#454034; margin-bottom:14px;}
+
+  .spec-table{width:100%; border-collapse:collapse; font-size:13.5px;}
+  .spec-table tr{border-bottom:1px solid var(--line);}
+  .spec-table td{padding:11px 4px; color:var(--ink-soft);}
+  .spec-table td:first-child{width:160px; font-weight:600; color:var(--ink);}
+
+  .review{
+    padding:18px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .review:last-child{border-bottom:none;}
+  .review-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;}
+  .review-head .who{font-weight:700; font-size:13.5px;}
+  .review-head .star-row{color:var(--gold); font-size:13px;}
+  .review p{font-size:13.5px; color:#454034; line-height:1.85;}
+  .review .date{font-size:11.5px; color:#a59f8d; margin-top:6px; display:block;}
+
+  .rating-summary{
+    display:flex; align-items:center; gap:24px;
+    background:var(--bg-alt);
+    border-radius:var(--radius);
+    padding:24px;
+    margin-bottom:26px;
+  }
+  .rating-summary .big{font-size:42px; font-weight:900;}
+  .rating-summary .big .star-row{display:block; font-size:16px; color:var(--gold); margin-top:4px;}
+  .rating-summary .count{font-size:12.5px; color:var(--ink-soft);}
+
+  /* related */
+  .related-section{padding-bottom:50px;}
+
+  @media (max-width:920px){
+    .pdp{grid-template-columns:1fr;}
+    .gallery{position:static;}
+  }
+</style>
+</head>
+<body>
+
+<div class="util-bar">
+  <div class="wrap">
+    <span>ارسال به سراسر کشور | تحویل اکسپرس در تهران</span>
+    <div class="right-links">
+      <a href="#">راهنمای خرید</a>
+      <a href="#">پیگیری سفارش</a>
+      <a href="#">فروشندگان</a>
+    </div>
+  </div>
+</div>
+
+<header class="main">
+  <div class="wrap header-inner">
+    <a href="index.html" class="logo">
+      <span class="mark">ب</span>
+      <span>بازارچه
+        <span class="sub">فروشگاه اینترنتی</span>
+      </span>
+    </a>
+
+    <form class="search-form" onsubmit="return false;">
+      <input type="text" placeholder="جستجوی کالا، برند یا دسته‌بندی…" aria-label="جستجو">
+      <button type="submit" aria-label="جستجو">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+    </form>
+
+    <div class="header-actions">
+      <a href="#" class="action">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 21s-7.5-4.6-10-9.3C.5 7.8 2.7 4 6.5 4c2 0 3.6 1.1 5.5 3.2C13.9 5.1 15.5 4 17.5 4 21.3 4 23.5 7.8 22 11.7 19.5 16.4 12 21 12 21z"/></svg>
+        علاقه‌مندی
+      </a>
+      <a href="login.html" class="action">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        ورود
+      </a>
+      <a href="cart.html" class="action" id="cart-action">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="9" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/><path d="M2 3h2l2.6 12.6a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L21 7H6"/></svg>
+        سبد خرید
+        <span class="cart-badge" id="cart-count">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<nav class="cats">
+  <div class="wrap">
+    <a href="index.html">همه دسته‌ها</a>
+    <a href="index.html">موبایل و تبلت</a>
+    <a href="index.html">لپ‌تاپ و کامپیوتر</a>
+    <a href="index.html">لوازم خانگی</a>
+    <a href="index.html">پوشاک</a>
+    <a href="index.html">زیبایی و سلامت</a>
+    <a href="index.html">کتاب و لوازم تحریر</a>
+    <a href="index.html">ورزش و سفر</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="breadcrumb" id="breadcrumb"></div>
+
+  <section class="pdp" id="pdp-root"></section>
+
+  <section class="pdp-detail">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="desc">معرفی کالا</button>
+      <button class="tab-btn" data-tab="specs">مشخصات فنی</button>
+      <button class="tab-btn" data-tab="reviews">نظرات کاربران</button>
+    </div>
+
+    <div class="tab-panel active" id="tab-desc"></div>
+
+    <div class="tab-panel" id="tab-specs">
+      <table class="spec-table" id="spec-table"></table>
+    </div>
+
+    <div class="tab-panel" id="tab-reviews">
+      <div class="rating-summary" id="rating-summary"></div>
+      <div id="reviews-list"></div>
+    </div>
+  </section>
+
+  <section class="section related-section">
+    <div class="section-head">
+      <div class="titles">
+        <h2>محصولات مرتبط</h2>
+        <span>شاید این‌ها هم به کارتان بیاید</span>
+      </div>
+    </div>
+    <div class="grid" id="related-grid"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div class="footer-col footer-brand">
+      <a href="index.html" class="logo"><span class="mark">ب</span> بازارچه</a>
+      <p>بازارچه، فروشگاه اینترنتی محصولات متنوع با ضمانت اصالت کالا و پشتیبانی همیشگی.</p>
+      <div class="social-row">
+        <a href="#" aria-label="اینستاگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+        <a href="#" aria-label="تلگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></a>
+        <a href="#" aria-label="توییتر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h6>دسته‌بندی‌ها</h6>
+      <ul>
+        <li><a href="index.html">موبایل و تبلت</a></li>
+        <li><a href="index.html">لپ‌تاپ و کامپیوتر</a></li>
+        <li><a href="index.html">لوازم خانگی</a></li>
+        <li><a href="index.html">پوشاک</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h6>خدمات مشتریان</h6>
+      <ul>
+        <li><a href="#">پیگیری سفارش</a></li>
+        <li><a href="#">راهنمای خرید</a></li>
+        <li><a href="#">شرایط بازگشت کالا</a></li>
+        <li><a href="#">سوالات متداول</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h6>درباره بازارچه</h6>
+      <ul>
+        <li><a href="#">درباره ما</a></li>
+        <li><a href="#">فرصت‌های شغلی</a></li>
+        <li><a href="#">قوانین و مقررات</a></li>
+        <li><a href="#">تماس با ما</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h6>فروش در بازارچه</h6>
+      <ul>
+        <li><a href="#">ثبت‌نام فروشندگان</a></li>
+        <li><a href="#">مرکز فروشندگان</a></li>
+        <li><a href="#">قوانین فروش</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© ۱۴۰۴ بازارچه — تمامی حقوق محفوظ است.</span>
+    <span>طراحی‌شده با ♥ برای خریداران ایرانی</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast"><span class="dot"></span><span id="toast-text">به سبد خرید اضافه شد</span></div>
+
+<script src="products.js"></script>
+<script>
+  const params = new URLSearchParams(location.search);
+  const productId = Number(params.get('id')) || 1;
+  const p = getProductById(productId) || products[0];
+
+  let selectedColor = p.colors ? p.colors[0] : null;
+  let selectedSize = p.sizes ? p.sizes[0] : null;
+  let qty = 1;
+  const images = [p.img, p.img2, p.img3].filter(Boolean);
+  let activeImg = 0;
+
+  // breadcrumb
+  document.getElementById('breadcrumb').innerHTML = `
+    <a href="index.html">بازارچه</a><span class="sep">/</span>
+    <a href="index.html">${p.category}</a><span class="sep">/</span>
+    <span>${p.title}</span>
+  `;
+
+  function renderPDP(){
+    document.title = p.title + " | بازارچه";
+    const discountPct = p.old ? Math.round((1 - p.price / p.old) * 100) : null;
+
+    document.getElementById('pdp-root').innerHTML = `
+      <div class="gallery">
+        <div class="gallery-main">
+          <img id="main-img" src="${images[activeImg]}" alt="${p.title}">
+        </div>
+        <div class="gallery-thumbs" id="thumbs">
+          ${images.map((img, i) => `
+            <button class="${i === activeImg ? 'active' : ''}" data-i="${i}" aria-label="تصویر ${i+1}">
+              <img src="${img}" alt="">
+            </button>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="pdp-info">
+        <span class="cat-tag">${p.category}</span>
+        <h1>${p.title}</h1>
+        <div class="brand-line">برند: <b>${p.brand}</b></div>
+
+        <div class="rating-row">
+          <span class="star-row">${starRow(p.rating)}</span>
+          <span>${p.rating} از ۵</span>
+          <span>·</span>
+          <span>${p.reviews.toLocaleString('fa-IR')} نظر کاربر</span>
+        </div>
+
+        <div class="price-block">
+          ${p.old ? `<span class="old">${toman(p.old)} تومان</span>` : ""}
+          <div class="now">${toman(p.price)} <span class="toman">تومان</span></div>
+          ${discountPct ? `<span class="save-badge">${discountPct.toLocaleString('fa-IR')}٪ تخفیف</span>` : ""}
+        </div>
+
+        ${p.colors ? `
+        <div class="option-group">
+          <h4>رنگ</h4>
+          <div class="swatches" id="color-swatches">
+            ${p.colors.map(c => `<button class="swatch ${c===selectedColor?'selected':''}" data-color="${c}">${c}</button>`).join("")}
+          </div>
+        </div>` : ""}
+
+        ${p.sizes ? `
+        <div class="option-group">
+          <h4>سایز</h4>
+          <div class="swatches" id="size-swatches">
+            ${p.sizes.map(s => `<button class="swatch ${s===selectedSize?'selected':''}" data-size="${s}">${s}</button>`).join("")}
+          </div>
+        </div>` : ""}
+
+        <div class="qty-row">
+          <h4 style="font-size:13.5px; font-weight:700;">تعداد</h4>
+          <div class="qty-stepper">
+            <button id="qty-plus">+</button>
+            <span id="qty-val">۱</span>
+            <button id="qty-minus">−</button>
+          </div>
+          <span class="stock-note">موجود در انبار</span>
+        </div>
+
+        <div class="pdp-actions">
+          <button class="btn-buy" id="add-to-cart-btn">افزودن به سبد خرید</button>
+          <button class="btn-fav-lg" id="fav-btn" aria-label="افزودن به علاقه‌مندی‌ها">
+            <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.5 7.8 2.7 4 6.5 4c2 0 3.6 1.1 5.5 3.2C13.9 5.1 15.5 4 17.5 4 21.3 4 23.5 7.8 22 11.7 19.5 16.4 12 21 12 21z"/></svg>
+          </button>
+        </div>
+
+        <div class="perks">
+          <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> ۷ روز ضمانت بازگشت کالا</div>
+          <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="2" y="6" width="16" height="12" rx="2"/><path d="M18 10h2.5a1 1 0 0 1 .9.6L23 14v4h-3"/></svg> ارسال رایگان برای خرید بالای ۵۰۰ هزار تومان</div>
+          <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg> امکان پرداخت در محل</div>
+        </div>
+      </div>
+    `;
+
+    // gallery clicks
+    document.querySelectorAll('#thumbs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeImg = Number(btn.dataset.i);
+        renderPDP();
+      });
+    });
+
+    // color/size selection
+    document.querySelectorAll('#color-swatches .swatch').forEach(btn => {
+      btn.addEventListener('click', () => { selectedColor = btn.dataset.color; renderPDP(); });
+    });
+    document.querySelectorAll('#size-swatches .swatch').forEach(btn => {
+      btn.addEventListener('click', () => { selectedSize = btn.dataset.size; renderPDP(); });
+    });
+
+    // qty stepper (RTL: + on right visually via button order in markup)
+    document.getElementById('qty-plus').addEventListener('click', () => { qty++; document.getElementById('qty-val').textContent = qty.toLocaleString('fa-IR'); });
+    document.getElementById('qty-minus').addEventListener('click', () => { if(qty>1){ qty--; document.getElementById('qty-val').textContent = qty.toLocaleString('fa-IR'); } });
+
+    document.getElementById('fav-btn').addEventListener('click', function(){ this.classList.toggle('active'); });
+
+    document.getElementById('add-to-cart-btn').addEventListener('click', () => {
+      addItemToCart(p.id, qty, selectedColor, selectedSize);
+      showToast(`«${p.title}» به سبد خرید اضافه شد`);
+    });
+  }
+
+  function renderTabs(){
+    document.getElementById('tab-desc').innerHTML = `<p>${p.desc}</p><p>این محصول با استانداردهای بازارچه آزمایش و تأیید کیفیت شده و دارای گارانتی اصالت کالاست.</p>`;
+
+    document.getElementById('spec-table').innerHTML = `
+      <tr><td>برند</td><td>${p.brand}</td></tr>
+      <tr><td>دسته‌بندی</td><td>${p.category}</td></tr>
+      ${p.colors ? `<tr><td>رنگ‌های موجود</td><td>${p.colors.join("، ")}</td></tr>` : ""}
+      ${p.sizes ? `<tr><td>سایزهای موجود</td><td>${p.sizes.join("، ")}</td></tr>` : ""}
+      <tr><td>گارانتی</td><td>۱۲ ماه گارانتی اصالت و سلامت کالا</td></tr>
+      <tr><td>کد محصول</td><td>BZ-${String(p.id).padStart(5,'0')}</td></tr>
+    `;
+
+    const sampleReviews = [
+      {who:"امیر.ر", rating:5, text:"کیفیت ساخت خیلی خوبه و بسته‌بندی هم سالم بود. پیشنهاد می‌کنم.", date:"۲ هفته پیش"},
+      {who:"مریم س.", rating:4, text:"نسبت به قیمتش راضی‌کننده‌ست، فقط ارسالش یه روز دیرتر از موعد رسید.", date:"۱ ماه پیش"},
+      {who:"حسین ک.", rating:5, text:"دقیقا همونی بود که توی عکس‌ها دیده بودم. ممنون از بازارچه.", date:"۱ ماه پیش"},
+    ];
+    document.getElementById('rating-summary').innerHTML = `
+      <div class="big">${p.rating}<span class="star-row">${starRow(p.rating)}</span></div>
+      <div class="count">از مجموع ${p.reviews.toLocaleString('fa-IR')} نظر ثبت‌شده توسط خریداران</div>
+    `;
+    document.getElementById('reviews-list').innerHTML = sampleReviews.map(r => `
+      <div class="review">
+        <div class="review-head">
+          <span class="who">${r.who}</span>
+          <span class="star-row">${starRow(r.rating)}</span>
+        </div>
+        <p>${r.text}</p>
+        <span class="date">${r.date}</span>
+      </div>
+    `).join("");
+  }
+
+  function renderRelated(){
+    const related = products.filter(x => x.id !== p.id && x.category === p.category).slice(0,5);
+    const fallback = products.filter(x => x.id !== p.id).slice(0,5);
+    const list = related.length ? related : fallback;
+    document.getElementById('related-grid').innerHTML = list.map(r => `
+      <article class="product-card">
+        <a href="product.html?id=${r.id}" class="product-media">
+          ${r.badge ? `<span class="badge-discount">${r.badge}-</span>` : ""}
+          <img src="${r.img}" alt="${r.title}" loading="lazy">
+        </a>
+        <div class="product-info">
+          <span class="brand">${r.brand}</span>
+          <a href="product.html?id=${r.id}"><h3 class="title">${r.title}</h3></a>
+          <div class="stars"><span class="star-row">${starRow(r.rating)}</span> (${r.reviews.toLocaleString('fa-IR')})</div>
+          <div class="price-row">
+            ${r.old ? `<span class="price-old">${toman(r.old)} تومان</span>` : ""}
+            <span class="price-new">${toman(r.price)} <span class="toman">تومان</span></span>
+          </div>
+          <button class="add-btn" onclick="addItemToCart(${r.id},1,null,null); showToast('«${r.title.replace(/'/g,"")}» به سبد خرید اضافه شد')">افزودن به سبد خرید</button>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  // tabs switching
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // toast
+  const toastEl = document.getElementById('toast');
+  const toastText = document.getElementById('toast-text');
+  let toastTimer;
+  function showToast(msg){
+    toastText.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+  }
+
+  renderPDP();
+  renderTabs();
+  renderRelated();
+</script>
+
+</body>
+</html>
